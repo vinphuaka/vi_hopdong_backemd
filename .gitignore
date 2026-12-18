@@ -1,0 +1,24 @@
+# Môi trường ảo & tệp bí mật
+.venv/
+venv/
+.env
+.env.*
+.local_fernet.key
+
+# Bộ nhớ đệm Python & kiểm thử
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# Dữ liệu cục bộ (không đẩy lên Hugging Face Spaces)
+*.db
+*.sqlite3
+chroma_db/
+uploads/
+
+# Hệ điều hành & IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
