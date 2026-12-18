@@ -1,0 +1,32 @@
+services:
+  - type: web
+    name: vi-hopdong-api
+    runtime: python
+    plan: free
+    region: singapore
+    buildCommand: pip install --upgrade pip && pip install -r requirements-render.txt
+    startCommand: uvicorn main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/v1/health
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.11.11"
+      - key: LLM_PROVIDER
+        value: gemini
+      - key: GEMINI_MODEL
+        value: gemini-3.5-flash-lite
+      - key: FIREBASE_PROJECT_ID
+        value: web-ai-hop-dong
+      - key: OCR_ENABLED
+        value: "true"
+      - key: MAX_UPLOAD_MB
+        value: "15"
+      - key: CORS_ORIGINS
+        value: https://vihopdong.vercel.app,http://localhost:5173
+      - key: DATABASE_URL
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: FERNET_KEY
+        sync: false
+      - key: JWT_SECRET_KEY
+        sync: false

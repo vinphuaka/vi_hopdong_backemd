@@ -25,9 +25,9 @@ RUN useradd -m -u 1000 user
 USER user
 WORKDIR /home/user/app
 
-COPY --chown=user:user requirements.txt ./requirements.txt
+COPY --chown=user:user requirements-render.txt ./requirements-render.txt
 RUN pip install --user --upgrade pip \
-    && pip install --user -r requirements.txt
+    && pip install --user -r requirements-render.txt
 
 COPY --chown=user:user . .
 
@@ -36,6 +36,6 @@ RUN mkdir -p /home/user/app/chroma_db
 EXPOSE 7860
 
 HEALTHCHECK --interval=30s --timeout=10s --start-period=45s --retries=3 \
-    CMD curl -f http://localhost:7860/api/v1/health || exit 1
+    CMD curl -f http://localhost:${PORT:-7860}/api/v1/health || exit 1
 
-CMD ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "7860"]
+CMD ["sh", "-c", "uvicorn main:app --host 0.0.0.0 --port ${PORT:-7860}"]
